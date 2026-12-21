@@ -20,6 +20,21 @@ jobs:
         with:
           arch: x64
 
+      - name: Download Android ADB
+        shell: pwsh
+        run: |
+          Invoke-WebRequest `
+            -Uri "https://dl.google.com/android/repository/platform-tools-latest-windows.zip" `
+            -OutFile "platform-tools.zip"
+
+          Expand-Archive platform-tools.zip -DestinationPath "platform-tools"
+
+          New-Item -ItemType Directory -Force -Path "assets"
+
+          Copy-Item "platform-tools/platform-tools/adb.exe" "assets/adb.exe"
+          Copy-Item "platform-tools/platform-tools/AdbWinApi.dll" "assets/AdbWinApi.dll"
+          Copy-Item "platform-tools/platform-tools/AdbWinUsbApi.dll" "assets/AdbWinUsbApi.dll"
+
       - name: Compile Windows resources
         shell: cmd
         run: |
